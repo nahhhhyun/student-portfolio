@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김나현 포트폴리오 | 모아빛에너지 지원 (가상 예시)</title>
+  <style>
+    :root {
+      --bg-cream: #F7F3EA;
+      --bg-card: #FFFDF8;
+      --bg-soft: #ECE6D8;
+      --green-dark: #1B3B2B;
+      --green-mid: #2F5D46;
+      --green-accent: #6E9B63;
+      --text-main: #1F2A24;
+      --text-muted: #5A675F;
+      --border-color: #DCD4C3;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* 상단 가상 이력 안내 배너 */
+    .demo-banner {
+      background-color: var(--green-dark);
+      color: var(--bg-cream);
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 10px 16px;
+      letter-spacing: 0.02em;
+    }
+
+    /* 헤더 및 내비게이션 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--green-accent);
+      border: 3px solid var(--green-dark);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--green-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      padding: 6px 4px;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .motion-toggle {
+      background-color: var(--bg-card);
+      color: var(--green-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .motion-toggle[aria-pressed="true"] {
+      background-color: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .menu-toggle {
+      display: none;
+      background-color: var(--bg-card);
+      color: var(--green-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* 공통 섹션 */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      color: var(--green-dark);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    /* 소개 (Hero) 섹션 + 작업실 그림 2단 레이아웃 */
+    .hero-section {
+      padding-top: 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      color: var(--green-dark);
+    }
+
+    .badge-accent {
+      background-color: #DCE8D8;
+      color: var(--green-dark);
+    }
+
+    .hero-slogan {
+      font-size: 1.05rem;
+      color: var(--green-mid);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-name-en {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-name-ko {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-intro {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .hero-highlights {
+      border-top: 1px solid var(--border-color);
+      margin-bottom: 26px;
+    }
+
+    .highlight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .highlight-title {
+      font-weight: 700;
+      color: var(--green-dark);
+      font-size: 0.95rem;
+    }
+
+    .highlight-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .highlight-status {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      white-space: nowrap;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--green-dark);
+      color: var(--bg-cream);
+      border: 1px solid var(--green-dark);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: var(--bg-card);
+      color: var(--green-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    /* 데이터 작업실 일러스트 영역 */
+    .hero-visual {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scene-stage {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 24px 18px 20px;
+      box-shadow: 0 14px 32px rgba(27, 59, 43, 0.08);
+      overflow: hidden;
+      perspective: 900px;
+    }
+
+    .scene-motion {
+      width: 100%;
+      display: block;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .scene-caption {
+      max-width: 440px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .scene-caption strong {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    /* 프로젝트 카드 그리드 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.18rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .project-summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      background-color: var(--bg-soft);
+      color: var(--green-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .detail-btn {
+      width: 100%;
+      background-color: var(--green-dark);
+      color: var(--bg-cream);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* 역량 섹션 */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .skill-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .skill-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      background-color: #DCE8D8;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .skill-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* 활동 기록 섹션 */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .activity-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--green-dark);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+    }
+
+    .activity-period {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--green-mid);
+    }
+
+    .activity-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .activity-role {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .activity-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* 연락처 섹션 */
+    .contact-box {
+      background-color: var(--green-dark);
+      color: var(--bg-cream);
+      border-radius: 18px;
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-text {
+      font-size: 0.95rem;
+      color: #D7E2D9;
+      max-width: 520px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .email-pill {
+      background-color: var(--bg-cream);
+      color: var(--green-dark);
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+
+    .copy-btn {
+      background-color: var(--green-accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .copy-status {
+      width: 100%;
+      font-size: 0.82rem;
+      color: #DCE8D8;
+      min-height: 1.2em;
+    }
+
+    /* 푸터 */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-soft);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* 상세 보기 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 35, 26, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 14px;
+    }
+
+    .modal-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      color: var(--green-dark);
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      background-color: var(--bg-soft);
+      color: var(--green-dark);
+      border: none;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-section {
+      margin-bottom: 16px;
+    }
+
+    .modal-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .modal-text {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene-motion {
+        transform: none !important;
+      }
+    }
+
+    /* 반응형 (태블릿 및 모바일) */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .site-nav {
+        width: 100%;
+        order: 3;
+        display: none;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .site-nav.is-open {
+        display: block;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .hero-name-en {
+        font-size: 2.4rem;
+      }
+
+      .section-title {
+        font-size: 1.55rem;
+      }
+
+      .project-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .activity-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .highlight-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    FICTIONAL PORTFOLIO · 이 페이지의 인물, 학력, 회사, 대회, 수상 및 프로젝트 이력은 모두 학습용 가상 정보입니다.
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#about" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">모아빛에너지 × 김나현</span>
+          <span class="brand-sub">FICTIONAL PORTFOLIO DEMO</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">소개</a></li>
+          <li><a href="#projects" class="nav-link">프로젝트</a></li>
+          <li><a href="#skills" class="nav-link">역량</a></li>
+          <li><a href="#activities" class="nav-link">활동 기록</a></li>
+          <li><a href="#contact" class="nav-link">연락처</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="motion-toggle"
+          id="motionToggle"
+          aria-pressed="false"
+        >
+          움직임 켜짐
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          메뉴
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 소개 섹션 -->
+    <section id="about" class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="badge badge-accent">ACCOUNTING &amp; DATA</span>
+            <span class="badge">모아빛에너지 지원 포트폴리오 (가상)</span>
+          </div>
+
+          <p class="hero-slogan">숫자 속 흐름을 읽고, 함께 쓰기 좋은 근거로 정리합니다.</p>
+          <h1 class="hero-name-en">Nahyun</h1>
+          <p class="hero-name-ko">김나현 · 가톨릭대학교 회계학과 (가상 인물)</p>
+
+          <p class="hero-intro">
+            회계학의 꼼꼼한 검증 기준에 데이터 분석 도구를 연결해 배우고 있는 가상의 대학생입니다.
+            재무·운영 데이터에서 이상 신호와 패턴을 찾아 누구나 이해하기 쉬운 표와 보고서로 정리하는 일을 좋아합니다.
+            친환경 에너지 전환을 이끄는 <strong>모아빛에너지</strong>의 경영·데이터 분석 직무에 지원하기 위해 학습용 가상 이력을 정리했습니다.
+          </p>
+
+          <div class="hero-tags">
+            <span class="tag-pill">재무·원가 분석</span>
+            <span class="tag-pill">Excel</span>
+            <span class="tag-pill">SQL</span>
+            <span class="tag-pill">Python</span>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-row">
+              <div>
+                <div class="highlight-title">별숲 데이터 챌린지</div>
+                <div class="highlight-sub">모아빛에너지 주최 가정 · 전력 수요 예측 가상 대회</div>
+              </div>
+              <span class="highlight-status">우수상 (가상)</span>
+            </div>
+            <div class="highlight-row">
+              <div>
+                <div class="highlight-title">여울데이터랩 경영·데이터 인턴</div>
+                <div class="highlight-sub">주간 리포트 집계 자동화 및 정산 데이터 점검 (가상)</div>
+              </div>
+              <span class="highlight-status">인턴십 (가상)</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">프로젝트 살펴보기</a>
+            <a href="#activities" class="btn-secondary">활동 기록 보기</a>
+          </div>
+        </div>
+
+        <!-- 귀여운 데이터 작업실 인라인 SVG -->
+        <figure class="hero-visual">
+          <div class="scene-stage">
+            <div class="scene-motion" id="sceneMotion">
+              <svg
+                class="scene-svg"
+                viewBox="0 0 460 400"
+                role="img"
+                aria-labelledby="studioTitle studioDesc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="studioTitle">김나현의 작은 데이터 작업실 일러스트</title>
+                <desc id="studioDesc">
+                  나무 책상 위 듀얼 모니터에 추세선과 막대 그래프가 띄워져 있고,
+                  둥근 캐릭터가 머그컵과 화분 옆에서 데이터를 살펴보는 부드러운 색감의 가상 작업실 그림입니다.
+                </desc>
+
+                <defs>
+                  <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FAF6EE" />
+                    <stop offset="100%" stop-color="#F1EAD9" />
+                  </linearGradient>
+
+                  <linearGradient id="deskTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E7C298" />
+                    <stop offset="100%" stop-color="#CFA071" />
+                  </linearGradient>
+
+                  <linearGradient id="deskFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#BA8A5C" />
+                    <stop offset="100%" stop-color="#9E7147" />
+                  </linearGradient>
+
+                  <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#E7F2E2" />
+                    <stop offset="100%" stop-color="#D4E6CE" />
+                  </linearGradient>
+
+                  <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#76A46B" />
+                    <stop offset="100%" stop-color="#4F7B4A" />
+                  </linearGradient>
+
+                  <linearGradient id="potGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#D99471" />
+                    <stop offset="100%" stop-color="#B87252" />
+                  </linearGradient>
+
+                  <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1B3B2B" flood-opacity="0.14" />
+                  </filter>
+
+                  <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1B3B2B" flood-opacity="0.12" />
+                  </filter>
+                </defs>
+
+                <!-- 배경 카드 -->
+                <rect x="8" y="8" width="444" height="384" rx="22" fill="url(#bgGrad)" />
+
+                <!-- 바닥 그림자 -->
+                <ellipse cx="230" cy="342" rx="162" ry="34" fill="#E2DBC9" />
+
+                <!-- 왼쪽 배경 책장 -->
+                <g opacity="0.88">
+                  <rect x="44" y="106" width="84" height="10" rx="4" fill="#D7C3A8" />
+                  <rect x="44" y="146" width="84" height="10" rx="4" fill="#D7C3A8" />
+                  <rect x="52" y="78" width="11" height="28" rx="3" fill="#5D8458" />
+                  <rect x="66" y="84" width="10" height="22" rx="3" fill="#C98A63" />
+                  <rect x="79" y="75" width="12" height="31" rx="3" fill="#2F5D46" />
+                  <rect x="54" y="122" width="28" height="24" rx="4" fill="#ECE4D4" stroke="#D3C7B2" />
+                </g>
+
+                <!-- 상단 질문 메모 카드 -->
+                <g filter="url(#cardShadow)">
+                  <rect x="278" y="28" width="150" height="58" rx="12" fill="#FFFDF8" stroke="#E4DCCB" />
+                  <text x="294" y="49" font-size="9" font-weight="700" fill="#5A675F" letter-spacing="0.6">
+                    TODAY'S LITTLE QUESTION
+                  </text>
+                  <text x="294" y="71" font-size="13" font-weight="700" fill="#1B3B2B">
+                    “왜 달라졌을까?”
+                  </text>
+                </g>
+
+                <!-- 책상 다리 -->
+                <rect x="96" y="256" width="14" height="78" rx="5" fill="#9E7147" />
+                <rect x="350" y="256" width="14" height="78" rx="5" fill="#9E7147" />
+                <rect x="108" y="294" width="244" height="9" rx="4" fill="#B58559" opacity="0.7" />
+
+                <!-- 나무 책상 상판 -->
+                <g filter="url(#softShadow)">
+                  <polygon points="74,234 386,234 402,256 58,256" fill="url(#deskTopGrad)" />
+                  <rect x="58" y="254" width="344" height="16" rx="6" fill="url(#deskFrontGrad)" />
+                </g>
+
+                <!-- 듀얼 모니터 스탠드 -->
+                <rect x="160" y="214" width="14" height="26" rx="3" fill="#254233" />
+                <ellipse cx="167" cy="240" rx="22" ry="5" fill="#1B3B2B" />
+                <rect x="278" y="214" width="14" height="26" rx="3" fill="#254233" />
+                <ellipse cx="285" cy="240" rx="22" ry="5" fill="#1B3B2B" />
+
+                <!-- 왼쪽 모니터 (추세선 그래프) -->
+                <g filter="url(#softShadow)">
+                  <rect x="108" y="130" width="116" height="86" rx="10" fill="#1B3B2B" />
+                  <rect x="116" y="138" width="100" height="70" rx="6" fill="url(#screenGrad)" />
+                  <line x1="126" y1="194" x2="206" y2="194" stroke="#9DBB95" stroke-width="2" stroke-linecap="round" />
+                  <polyline
+                    points="128,188 146,174 162,179 180,158 202,150"
+                    fill="none"
+                    stroke="#2F5D46"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="180" cy="158" r="4" fill="#D08B5B" />
+                  <circle cx="202" cy="150" r="4" fill="#1B3B2B" />
+                </g>
+
+                <!-- 오른쪽 모니터 (막대 그래프) -->
+                <g filter="url(#softShadow)">
+                  <rect x="234" y="130" width="116" height="86" rx="10" fill="#1B3B2B" />
+                  <rect x="242" y="138" width="100" height="70" rx="6" fill="url(#screenGrad)" />
+                  <rect x="256" y="176" width="14" height="22" rx="3" fill="#7CA873" />
+                  <rect x="276" y="162" width="14" height="36" rx="3" fill="#4E7D58" />
+                  <rect x="296" y="150" width="14" height="48" rx="3" fill="#2F5D46" />
+                  <rect x="316" y="168" width="14" height="30" rx="3" fill="#6E9B63" />
+                </g>
+
+                <!-- 책상 위 메모지 -->
+                <rect x="292" y="239" width="38" height="10" rx="3" fill="#FFFDF8" stroke="#DDD4C4" />
+
+                <!-- 왼쪽 머그컵 + 김 -->
+                <g>
+                  <path d="M97,211 C95,205 101,203 99,197" fill="none" stroke="#B9AE9A" stroke-width="2" stroke-linecap="round" />
+                  <path d="M105,212 C103,206 109,204 107,198" fill="none" stroke="#B9AE9A" stroke-width="2" stroke-linecap="round" />
+                  <path d="M114,225 C122,225 122,237 114,237" fill="none" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round" />
+                  <rect x="90" y="219" width="25" height="24" rx="6" fill="#FFFDF8" stroke="#D9CFBD" />
+                  <ellipse cx="102.5" cy="221" rx="10" ry="3" fill="#7D5A44" />
+                </g>
+
+                <!-- 오른쪽 화분과 식물 -->
+                <g filter="url(#cardShadow)">
+                  <path d="M356,216 C356,196 356,184 356,174" stroke="#2F5D46" stroke-width="3.5" stroke-linecap="round" />
+                  <ellipse cx="342" cy="192" rx="15" ry="8" transform="rotate(-32 342 192)" fill="#6E9B63" />
+                  <ellipse cx="370" cy="189" rx="15" ry="8" transform="rotate(30 370 189)" fill="#4D7D55" />
+                  <ellipse cx="356" cy="171" rx="11" ry="16" fill="#7CAA70" />
+                  <polygon points="341,214 371,214 366,243 346,243" fill="url(#potGrad)" />
+                  <rect x="338" y="210" width="36" height="7" rx="3.5" fill="#DF9E7B" />
+                </g>
+
+                <!-- 둥근 캐릭터 -->
+                <g filter="url(#softShadow)">
+                  <!-- 몸통 (초록 스웨터) -->
+                  <rect x="184" y="220" width="84" height="64" rx="34" fill="url(#sweaterGrad)" />
+                  <!-- 팔 -->
+                  <ellipse cx="184" cy="246" rx="15" ry="11" fill="#63905A" />
+                  <ellipse cx="268" cy="246" rx="15" ry="11" fill="#63905A" />
+                  <!-- 손 -->
+                  <circle cx="174" cy="248" r="7" fill="#F6D4BD" />
+                  <circle cx="278" cy="248" r="7" fill="#F6D4BD" />
+
+                  <!-- 머리 -->
+                  <circle cx="226" cy="194" r="32" fill="#4A3931" />
+                  <circle cx="226" cy="199" r="27" fill="#F7D7C1" />
+                  <!-- 앞머리 -->
+                  <path d="M199,193 C202,174 221,168 238,172 C248,174 254,183 254,193 C244,186 235,184 226,186 C216,184 206,187 199,193 Z" fill="#4A3931" />
+                  <!-- 눈과 볼, 미소 -->
+                  <circle cx="216" cy="200" r="2.6" fill="#2B211C" />
+                  <circle cx="236" cy="200" r="2.6" fill="#2B211C" />
+                  <ellipse cx="209" cy="206" rx="4.5" ry="2.6" fill="#EEAE9E" opacity="0.7" />
+                  <ellipse cx="243" cy="206" rx="4.5" ry="2.6" fill="#EEAE9E" opacity="0.7" />
+                  <path d="M220,208 Q226,213 232,208" fill="none" stroke="#5E3E31" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+
+                <!-- 의자 등받이와 다리 -->
+                <g>
+                  <rect x="190" y="264" width="72" height="34" rx="14" fill="#8DA887" stroke="#6E8A68" stroke-width="2" />
+                  <rect x="222" y="298" width="8" height="32" rx="3" fill="#475F52" />
+                  <line x1="226" y1="326" x2="200" y2="338" stroke="#475F52" stroke-width="5" stroke-linecap="round" />
+                  <line x1="226" y1="326" x2="252" y2="338" stroke="#475F52" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="198" cy="340" r="4.5" fill="#1B3B2B" />
+                  <circle cx="226" cy="341" r="4.5" fill="#1B3B2B" />
+                  <circle cx="254" cy="340" r="4.5" fill="#1B3B2B" />
+                </g>
+
+                <!-- 하단 스튜디오 태그 -->
+                <g filter="url(#cardShadow)">
+                  <rect x="28" y="330" width="132" height="28" rx="14" fill="#EFE7D6" stroke="#DDD2BD" />
+                  <text x="42" y="348" font-size="10.5" font-weight="700" fill="#2F5D46">
+                    a little data studio +
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <figcaption class="scene-caption">
+            <strong>작은 데이터 작업실</strong> ·
+            듀얼 모니터로 회계·전력 지표를 비교하고, “왜 달라졌을까?”라는 질문에서 근거를 찾아 정리하는 김나현의 학습 공간을 표현했습니다.
+            마우스를 움직이거나 스크롤해 보세요.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. 프로젝트 3개 섹션 -->
+    <section id="projects">
+      <p class="section-label">01 / SELECTED PROJECTS</p>
+      <h2 class="section-title">질문에서 시작한 세 가지 프로젝트</h2>
+      <p class="section-desc">
+        모든 프로젝트와 수상 이력은 학습용 가상 예시입니다. 각 카드의 <strong>상세 보기</strong> 버튼을 누르면 문제, 역할, 방법, 배움을 확인할 수 있습니다.
+      </p>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div>
+            <p class="project-meta">01 · ENERGY · 가상 대회</p>
+            <h3 class="project-title">별숲 캠퍼스 전력 수요 예측</h3>
+            <p class="project-summary">
+              날씨와 요일별 전력 사용량 데이터를 비교해 다음 날 전력 수요와 비용 변동을 가늠해 본 별숲 데이터 챌린지 가상 프로젝트입니다.
+            </p>
+            <div class="project-tools">
+              <span class="tool-chip">Python</span>
+              <span class="tool-chip">시계열 검증</span>
+              <span class="tool-chip">전력 비용</span>
+            </div>
+          </div>
+          <button type="button" class="detail-btn" data-project="p1">상세 보기</button>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <p class="project-meta">02 · ACCOUNTING · 가상 팀 과제</p>
+            <h3 class="project-title">마루상점 매출·원가 구조 탐색</h3>
+            <p class="project-summary">
+              가상의 소매점 거래 이력을 품목과 고객군별로 나누어 매출 대비 원가율과 재고 회전 흐름을 정리한 회계·데이터 팀 프로젝트입니다.
+            </p>
+            <div class="project-tools">
+              <span class="tool-chip">SQL</span>
+              <span class="tool-chip">원가 분석</span>
+              <span class="tool-chip">시각화</span>
+            </div>
+          </div>
+          <button type="button" class="detail-btn" data-project="p2">상세 보기</button>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <p class="project-meta">03 · OPERATIONS · 가상 인턴십</p>
+            <h3 class="project-title">주간 정산·운영 리포트 집계 자동화</h3>
+            <p class="project-summary">
+              여울데이터랩의 가상 업무 흐름을 바탕으로 매주 반복되던 부서별 비용·운영 시트 취합 과정을 규칙화하고 점검표를 만들었습니다.
+            </p>
+            <div class="project-tools">
+              <span class="tool-chip">Excel</span>
+              <span class="tool-chip">Python</span>
+              <span class="tool-chip">업무 자동화</span>
+            </div>
+          </div>
+          <button type="button" class="detail-btn" data-project="p3">상세 보기</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 역량 섹션 -->
+    <section id="skills">
+      <p class="section-label">02 / SKILLS</p>
+      <h2 class="section-title">도구와 활용 방식</h2>
+      <p class="section-desc">
+        회계학 전공 지식과 데이터 도구를 연결해 숫자의 근거를 확인하고 전달하는 역량을 가상 예시로 정리했습니다.
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-header">
+            <h3 class="skill-name">재무·원가 회계 분석</h3>
+            <span class="skill-tag">전공 기반</span>
+          </div>
+          <p class="skill-desc">
+            재무제표 항목과 원가 구조를 구분해 비용 증감의 원인을 파악하고, 경영 의사결정에 필요한 핵심 지표를 요약합니다.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <h3 class="skill-name">Excel 데이터 정리</h3>
+            <span class="skill-tag">실무 활용</span>
+          </div>
+          <p class="skill-desc">
+            피벗 테이블과 집계 함수를 활용해 부서별 정산 시트를 정리하고, 누락값이나 합계 오류를 점검하는 서식을 구성합니다.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <h3 class="skill-name">SQL 조회 및 집계</h3>
+            <span class="skill-tag">데이터 추출</span>
+          </div>
+          <p class="skill-desc">
+            조건별 필터링과 그룹 집계를 작성해 거래·고객·사용량 테이블에서 필요한 수치만 정확하게 추출합니다.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <h3 class="skill-name">Python 기초 전처리</h3>
+            <span class="skill-tag">반복 업무</span>
+          </div>
+          <p class="skill-desc">
+            날짜·결측치 정리와 기본 시각화를 수행하며, 매주 반복되는 파일 병합과 요약표 생성 과정을 코드로 정리합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 활동 기록 섹션 -->
+    <section id="activities">
+      <p class="section-label">03 / ACTIVITIES</p>
+      <h2 class="section-title">활동 기록</h2>
+      <p class="section-desc">
+        기간, 맡은 역할, 배운 점을 중심으로 정리한 학습용 가상 활동 이력입니다.
+      </p>
+
+      <div class="activity-list">
+        <article class="activity-item">
+          <div class="activity-period">2026.07 – 2026.08<br>(가상 기간)</div>
+          <div>
+            <h3 class="activity-title">여울데이터랩 인턴</h3>
+            <p class="activity-role">역할: 경영지원·데이터 정리 보조 인턴 (가상)</p>
+            <p class="activity-desc">
+              매주 수집되는 프로젝트별 비용과 운영 지표를 표준 양식으로 정리하며, 데이터 입력 규칙을 미리 맞추는 것이 검수 시간을 줄이는 핵심임을 배웠습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="activity-item">
+          <div class="activity-period">2026.05 – 2026.06<br>(가상 기간)</div>
+          <div>
+            <h3 class="activity-title">별숲 데이터 챌린지</h3>
+            <p class="activity-role">역할: 팀 데이터 전처리 및 검증 설계 담당 · 우수상 (가상)</p>
+            <p class="activity-desc">
+              캠퍼스 전력 사용량 예시 데이터를 다루며, 시간 순서를 지키지 않으면 예측 결과가 과장될 수 있다는 시계열 검증 원칙을 익혔습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="activity-item">
+          <div class="activity-period">2025.03 – 2026.06<br>(가상 기간)</div>
+          <div>
+            <h3 class="activity-title">가톨릭대학교 회계·데이터 스터디 ‘도담’</h3>
+            <p class="activity-role">역할: 스터디원 및 주간 사례 정리 담당 (가상)</p>
+            <p class="activity-desc">
+              공시 자료와 예제 데이터를 SQL·Excel로 함께 분석하며, 숫자를 비전공자도 이해할 수 있는 한 문장으로 설명하는 연습을 했습니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 연락처 섹션 -->
+    <section id="contact">
+      <p class="section-label">04 / CONTACT</p>
+      <div class="contact-box">
+        <div>
+          <h2 class="contact-title">모아빛에너지와 함께 성장하고 싶습니다</h2>
+          <p class="contact-text">
+            본 페이지는 수업 실습을 위해 만든 가상 대학생 김나현의 포트폴리오입니다.
+            아래 이메일은 공개 연습용 예시 주소입니다.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:nahyun@example.com" class="email-pill">nahyun@example.com</a>
+          <button type="button" class="copy-btn" id="copyEmailBtn">이메일 복사</button>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 김나현 (가상 인물) · 가톨릭대학교 회계학과 · 지원 기업: 모아빛에너지</p>
+    <p>안내: 이 페이지의 모든 인물·경력·수상·연락처(nahyun@example.com)는 교육용 가상 정보입니다.</p>
+  </footer>
+
+  <!-- 프로젝트 상세 보기 모달 -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <p class="modal-kicker" id="modalKicker">FICTIONAL PROJECT</p>
+          <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="상세 보기 닫기">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label">문제</p>
+        <p class="modal-text" id="modalProblem"></p>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label">내 역할</p>
+        <p class="modal-text" id="modalRole"></p>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label">방법</p>
+        <p class="modal-text" id="modalMethod"></p>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label">결과와 배움</p>
+        <p class="modal-text" id="modalResult"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. 모바일 메뉴 토글
+      const menuToggle = document.getElementById("menuToggle");
+      const siteNav = document.getElementById("siteNav");
+      const navLinks = siteNav.querySelectorAll(".nav-link");
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = siteNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "닫기" : "메뉴";
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (siteNav.classList.contains("is-open")) {
+            siteNav.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "메뉴";
+          }
+        });
+      });
+
+      // 2. 프로젝트 상세 보기 모달 데이터 (모두 가상 설정)
+      const projectData = {
+        p1: {
+          kicker: "FICTIONAL PROJECT · 별숲 데이터 챌린지",
+          title: "별숲 캠퍼스 전력 수요 예측",
+          problem:
+            "내일의 캠퍼스 전력 사용량과 예상 비용 흐름을 미리 가늠해 운영 계획에 도움을 줄 수 있을까? 예시 데이터로 구성한 가상 대회 과제입니다.",
+          role:
+            "전력 사용량 자료 정리와 시간 기준 검증 구간 설계를 맡았다는 가상 설정입니다.",
+          method:
+            "기온·요일·과거 사용량을 함께 비교하고, 미래 데이터가 학습에 섞이지 않도록 시간 순서를 지킨 학습·검증 구간을 구성했습니다.",
+          result:
+            "별숲 데이터 챌린지 우수상이라는 가상 수상 예시입니다. 실제 성능 수치는 제시하지 않으며, 검증 기준을 엄격히 지키는 습관의 중요성을 정리했습니다."
+        },
+        p2: {
+          kicker: "FICTIONAL PROJECT · 가톨릭대학교 회계·데이터 팀 과제",
+          title: "마루상점 매출·원가 구조 탐색",
+          problem:
+            "매출이 높은 품목이 실제로도 이익에 크게 기여하는가? 가상의 소매점 거래 데이터를 바탕으로 수익성 차이를 살펴본 팀 과제입니다.",
+          role:
+            "SQL로 품목별 매출·원가 집계 테이블을 만들고, 원가율 변동이 큰 구간을 정리하는 역할을 맡았다는 가상 설정입니다.",
+          method:
+            "거래 이력을 기간·품목·할인 여부로 나누어 집계하고, 매출 비중과 마진 비중의 차이를 비교표로 정리했습니다.",
+          result:
+            "단순 매출 순위보다 원가율과 반품률을 함께 봐야 운영 개선 지점이 보인다는 점을 확인했으며, 회계 지표와 데이터 추출을 연결해 설명하는 경험을 쌓았습니다."
+        },
+        p3: {
+          kicker: "FICTIONAL PROJECT · 여울데이터랩 인턴십",
+          title: "주간 정산·운영 리포트 집계 자동화",
+          problem:
+            "매주 부서마다 다른 형식으로 제출되는 비용·운영 시트를 수작업으로 합치다 보니 누락과 오기입 점검에 많은 시간이 걸리는 상황을 가정했습니다.",
+          role:
+            "여울데이터랩 인턴으로서 파일 취합 규칙을 정리하고 기본 집계 스크립트와 Excel 검수표를 설계했다는 가상 설정입니다.",
+          method:
+            "열 이름과 날짜 형식을 표준화한 뒤, Python으로 여러 시트를 하나로 합치고 합계 불일치 항목을 표시하는 점검 흐름을 만들었습니다.",
+          result:
+            "자동화 자체보다 입력 양식을 사전에 통일하고 예외 항목을 명확히 드러내는 것이 실무 협업에서 더 중요하다는 점을 배웠습니다."
+        }
+      };
+
+      const modal = document.getElementById("projectModal");
+      const modalKicker = document.getElementById("modalKicker");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalProblem = document.getElementById("modalProblem");
+      const modalRole = document.getElementById("modalRole");
+      const modalMethod = document.getElementById("modalMethod");
+      const modalResult = document.getElementById("modalResult");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      const detailButtons = document.querySelectorAll(".detail-btn");
+      let lastFocusedBtn = null;
+
+      function openModal(projectId, triggerBtn) {
+        const item = projectData[projectId];
+        if (!item) return;
+
+        lastFocusedBtn = triggerBtn;
+        modalKicker.textContent = item.kicker;
+        modalTitle.textContent = item.title;
+        modalProblem.textContent = item.problem;
+        modalRole.textContent = item.role;
+        modalMethod.textContent = item.method;
+        modalResult.textContent = item.result;
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        if (lastFocusedBtn) {
+          lastFocusedBtn.focus();
+        }
+      }
+
+      detailButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openModal(btn.getAttribute("data-project"), btn);
+        });
+      });
+
+      modalCloseBtn.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      // 3. 이메일 복사 버튼
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const copyStatus = document.getElementById("copyStatus");
+
+      copyEmailBtn.addEventListener("click", function () {
+        const email = "nahyun@example.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            copyStatus.textContent = "이메일 주소(nahyun@example.com)가 복사되었습니다.";
+          }).catch(function () {
+            copyStatus.textContent = "직접 복사해 주세요: nahyun@example.com";
+          });
+        } else {
+          copyStatus.textContent = "직접 복사해 주세요: nahyun@example.com";
+        }
+      });
+
+      // 4. .scene-motion 작업실 움직임 (부유 + PC 마우스 추적 + 스크롤 + 멈춤/접근성)
+      const sceneMotion = document.getElementById("sceneMotion");
+      const motionToggle = document.getElementById("motionToggle");
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+      let userPaused = reducedMotionQuery.matches;
+      let rafId = null;
+
+      // 마우스 및 스크롤 목표값 / 현재값 (부드러운 보간용)
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let currentMouseX = 0;
+      let currentMouseY = 0;
+
+      let targetScrollY = 0;
+      let currentScrollY = 0;
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function updateToggleUI() {
+        const isPaused = userPaused || reducedMotionQuery.matches;
+        motionToggle.setAttribute("aria-pressed", String(isPaused));
+        motionToggle.textContent = isPaused ? "움직임 꺼짐" : "움직임 켜짐";
+      }
+
+      function resetSceneTransform() {
+        sceneMotion.style.transform = "translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg)";
+      }
+
+      function updateScrollTarget() {
+        const scrollRatio = clamp(window.scrollY / 600, 0, 1);
+        targetScrollY = -20 * scrollRatio; // 스크롤 시 위로 최대 20px 이동
+      }
+
+      window.addEventListener("scroll", updateScrollTarget, { passive: true });
+      updateScrollTarget();
+
+      // PC(정밀 포인터)에서만 마우스 추적 활성화
+      window.addEventListener("pointermove", function (event) {
+        if (!finePointerQuery.matches || event.pointerType === "touch") {
+          targetMouseX = 0;
+          targetMouseY = 0;
+          return;
+        }
+        const normX = (event.clientX / window.innerWidth) * 2 - 1;  // -1 ~ 1
+        const normY = (event.clientY / window.innerHeight) * 2 - 1; // -1 ~ 1
+        targetMouseX = clamp(normX, -1, 1);
+        targetMouseY = clamp(normY, -1, 1);
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", function () {
+        targetMouseX = 0;
+        targetMouseY = 0;
+      });
+
+      function animate(timestamp) {
+        if (userPaused || reducedMotionQuery.matches || document.hidden) {
+          rafId = null;
+          return;
+        }
+
+        // 약 7초 주기로 위아래 5px 부유
+        const floatY = Math.sin((timestamp / 7000) * Math.PI * 2) * 5;
+
+        // 부드러운 보간
+        const ease = 0.08;
+        if (finePointerQuery.matches) {
+          currentMouseX += (targetMouseX - currentMouseX) * ease;
+          currentMouseY += (targetMouseY - currentMouseY) * ease;
+        } else {
+          currentMouseX = 0;
+          currentMouseY = 0;
+        }
+        currentScrollY += (targetScrollY - currentScrollY) * ease;
+
+        // PC 마우스 이동(최대 ±8px) 및 기울기(최대 ±4도)
+        const moveX = clamp(currentMouseX * 8, -8, 8);
+        const moveY = floatY + clamp(currentMouseY * 6, -6, 6) + currentScrollY;
+        const rotateY = clamp(currentMouseX * 4, -4, 4);
+        const rotateX = clamp(-currentMouseY * 4, -4, 4);
+
+        sceneMotion.style.transform =
+          "translate3d(" + moveX.toFixed(2) + "px, " + moveY.toFixed(2) + "px, 0px) " +
+          "rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+
+        rafId = window.requestAnimationFrame(animate);
+      }
+
+      function startAnimation() {
+        if (userPaused || reducedMotionQuery.matches || document.hidden) return;
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(animate);
+        }
+      }
+
+      function stopAnimation(shouldReset) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (shouldReset) {
+          resetSceneTransform();
+        }
+      }
+
+      // 움직임 멈춤 버튼
+      motionToggle.addEventListener("click", function () {
+        if (reducedMotionQuery.matches) {
+          userPaused = true;
+          updateToggleUI();
+          stopAnimation(true);
+          return;
+        }
+        userPaused = !userPaused;
+        updateToggleUI();
+        if (userPaused) {
+          stopAnimation(true);
+        } else {
+          startAnimation();
+        }
+      });
+
+      // 숨겨진 탭에서는 애니메이션 정지
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopAnimation(false);
+        } else {
+          startAnimation();
+        }
+      });
+
+      // OS의 prefers-reduced-motion 변경 감지
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener("change", function (event) {
+          if (event.matches) {
+            userPaused = true;
+            stopAnimation(true);
+          }
+          updateToggleUI();
+        });
+      }
+
+      updateToggleUI();
+      if (!userPaused) {
+        startAnimation();
+      } else {
+        resetSceneTransform();
+      }
+    })();
+  </script>
+</body>
+</html>
